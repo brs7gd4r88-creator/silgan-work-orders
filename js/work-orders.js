@@ -117,9 +117,19 @@ export async function completeWorkOrder(id) {
   return data;
 }
 
+const listeners = [];
+let channelSubscribed = false;
+
 export function subscribeToWorkOrders(callback) {
-  return supabase
-    .channel('work-orders-changes')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'work_orders' }, callback)
-    .subscribe();
+  listeners.push(callback);
+
+  if (!channelSubscribed) {
+    channelSubscribed = true;
+    supabase
+      .channel('work-orders-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'work_orders' }, (payload) => {
+        listeners.forEach(fn => fn(payload));
+      })
+      .subscribe();
+  }
 }
