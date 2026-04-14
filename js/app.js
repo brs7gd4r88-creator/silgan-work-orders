@@ -1,5 +1,10 @@
 import { initRouter } from './router.js';
 import { loadPeople, initIdentityPicker } from './people.js';
+import { initFeed } from './feed.js';
+import { initNewOrderForm } from './new-order.js';
+import { initMyWork } from './my-work.js';
+import { initCalendar } from './calendar.js';
+import { initShopHelp } from './shop-help.js';
 
 export function showToast(message, isError = false) {
   let toast = document.querySelector('.toast');
@@ -18,4 +23,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadPeople();
   initIdentityPicker();
   initRouter();
+  await initFeed();
+  initNewOrderForm();
+  initMyWork();
+  initCalendar();
+  initShopHelp();
 });
