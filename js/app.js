@@ -5,6 +5,7 @@ import { initNewOrderForm } from './new-order.js';
 import { initMyWork } from './my-work.js';
 import { initCalendar } from './calendar.js';
 import { initShopHelp } from './shop-help.js';
+import { initNotifications } from './notifications.js';
 
 export function showToast(message, isError = false) {
   let toast = document.querySelector('.toast');
@@ -28,4 +29,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   initMyWork();
   initCalendar();
   initShopHelp();
+  initNotifications();
 });
