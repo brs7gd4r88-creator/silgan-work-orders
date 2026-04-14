@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>Silgan Work Orders</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Identity picker overlay -->
+  <div id="identity-picker" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Who are you?</h2>
+      <p>Pick your name to get started.</p>
+      <select id="person-select">
+        <option value="">Select your name...</option>
+      </select>
+      <button id="person-confirm" disabled>Continue</button>
+    </div>
+  </div>
+
+  <!-- Shop Help modal -->
+  <div id="shop-help-modal" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Shop Help Request</h2>
+      <p>Request immediate shop assistance.</p>
+      <label for="shop-help-line">Line</label>
+      <select id="shop-help-line">
+        <option value="">Select line...</option>
+        <option value="1">Line 1</option>
+        <option value="2">Line 2</option>
+        <option value="3">Line 3</option>
+        <option value="4">Line 4</option>
+        <option value="5">Line 5</option>
+        <option value="6">Line 6</option>
+        <option value="7">Line 7</option>
+        <option value="8">Line 8</option>
+      </select>
+      <label for="shop-help-note">Quick note (optional)</label>
+      <textarea id="shop-help-note" rows="2" placeholder="What's going on?"></textarea>
+      <div class="modal-buttons">
+        <button id="shop-help-cancel" class="btn-secondary">Cancel</button>
+        <button id="shop-help-send" class="btn-danger">Send Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <span class="app-title">Work Orders</span>
+    </div>
+    <div class="header-right">
+      <span id="current-user-name"></span>
+      <button id="change-user" class="btn-small">Switch</button>
+    </div>
+  </header>
+
+  <!-- Shop Help floating button -->
+  <button id="shop-help-btn" class="shop-help-fab">SHOP HELP</button>
+
+  <!-- Screens -->
+  <main>
+    <section id="screen-feed" class="screen active">
+      <h2>Open Work Orders</h2>
+      <div id="feed-list" class="card-list">
+        <p class="empty-state">No open work orders.</p>
+      </div>
+    </section>
+
+    <section id="screen-new-order" class="screen">
+      <h2>New Work Order</h2>
+      <form id="new-order-form">
+        <label for="order-line">Line</label>
+        <select id="order-line" required>
+          <option value="">Select line...</option>
+          <option value="1">Line 1</option>
+          <option value="2">Line 2</option>
+          <option value="3">Line 3</option>
+          <option value="4">Line 4</option>
+          <option value="5">Line 5</option>
+          <option value="6">Line 6</option>
+          <option value="7">Line 7</option>
+          <option value="8">Line 8</option>
+        </select>
+
+        <label for="order-description">What needs to be done?</label>
+        <textarea id="order-description" rows="3" required placeholder="Describe the problem..."></textarea>
+
+        <label for="order-priority">Priority</label>
+        <select id="order-priority" required>
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+          <option value="emergency">Emergency</option>
+        </select>
+
+        <button type="submit" class="btn-primary">Submit Work Order</button>
+      </form>
+    </section>
+
+    <section id="screen-calendar" class="screen">
+      <h2>Calendar</h2>
+      <div class="calendar-nav">
+        <button id="cal-prev" class="btn-small">&lt;</button>
+        <span id="cal-month-label"></span>
+        <button id="cal-next" class="btn-small">&gt;</button>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+      <div id="calendar-day-detail" class="card-list hidden"></div>
+    </section>
+
+    <section id="screen-my-work" class="screen">
+      <h2>My Work</h2>
+      <div id="my-work-list" class="card-list">
+        <p class="empty-state">No work orders assigned to you.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom nav -->
+  <nav>
+    <a href="#feed" class="active">
+      <span class="nav-icon">📋</span>
+      <span>Feed</span>
+    </a>
+    <a href="#new-order">
+      <span class="nav-icon">➕</span>
+      <span>New</span>
+    </a>
+    <a href="#calendar">
+      <span class="nav-icon">📅</span>
+      <span>Calendar</span>
+    </a>
+    <a href="#my-work">
+      <span class="nav-icon">👤</span>
+      <span>My Work</span>
+    </a>
+  </nav>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
